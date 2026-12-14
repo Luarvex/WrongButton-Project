@@ -36,15 +36,30 @@ val VERSION_PATCH = 2
 val ADMOB_TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
 val ADMOB_TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
 val ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"
-val ADMOB_RELEASE_APP_ID = ADMOB_TEST_APP_ID
-val ADMOB_RELEASE_REWARDED_ID = ADMOB_TEST_REWARDED_ID
-val ADMOB_RELEASE_INTERSTITIAL_ID = ADMOB_TEST_INTERSTITIAL_ID
+// AdMob 正式 ID（AdMob → 應用程式 → Wrong Button）。
+// 應用程式 ID 用「~」，廣告單元 ID 用「/」。應用程式 ID 一定要和廣告單元屬於同一個 App，不然不會有廣告。
+val ADMOB_RELEASE_APP_ID = "" // TODO: ca-app-pub-9185025018304795~（AdMob → 應用程式 → 應用程式設定 → 應用程式 ID）
+val ADMOB_RELEASE_REWARDED_ID = "ca-app-pub-9185025018304795/4617344268" // HintUnlock：第 2、3 階提示的獎勵廣告
+val ADMOB_RELEASE_INTERSTITIAL_ID = "ca-app-pub-9185025018304795/3949848593" // StageComplete：每 5 關的全版廣告
 
-// 正式版還在用測試廣告 ID 時，打包會印出明顯的警告（內部測試可以，正式上架前一定要換）。
+// 打包正式版前檢查 AdMob ID：
+// - 應用程式 ID 還沒填、或和廣告單元不是同一個發布商帳號：直接停下來（這樣打出來的 App 不會有廣告）。
+// - 還在用測試 ID：印出警告（內部測試可以，正式上架前一定要換）。
 gradle.taskGraph.whenReady {
     val releasing = allTasks.any { it.name == "bundleRelease" || it.name == "assembleRelease" }
-    val testIds = listOf(ADMOB_RELEASE_APP_ID, ADMOB_RELEASE_REWARDED_ID, ADMOB_RELEASE_INTERSTITIAL_ID).any { "3940256099942544" in it }
-    if (releasing && testIds) {
+    if (!releasing) return@whenReady
+    val publisher = { id: String -> id.substringAfter("ca-app-pub-").substringBefore('~').substringBefore('/') }
+    if (!ADMOB_RELEASE_APP_ID.matches(Regex("ca-app-pub-\\d+~\\d+"))) {
+        throw GradleException(
+            "AdMob 的「應用程式 ID」還沒填（app/build.gradle.kts 的 ADMOB_RELEASE_APP_ID）。\n" +
+                "到 AdMob → 應用程式 → Wrong Button → 應用程式設定，複製 ca-app-pub-…~… 那一串。",
+        )
+    }
+    val ids = listOf(ADMOB_RELEASE_REWARDED_ID, ADMOB_RELEASE_INTERSTITIAL_ID)
+    if (ids.any { publisher(it) != publisher(ADMOB_RELEASE_APP_ID) }) {
+        throw GradleException("AdMob 的應用程式 ID 和廣告單元 ID 不是同一個帳號，請檢查 ADMOB_RELEASE_*。")
+    }
+    if ((ids + ADMOB_RELEASE_APP_ID).any { "3940256099942544" in it }) {
         logger.warn(
             "\n⚠️  正式版還在用 AdMob 的「測試」廣告 ID：不會有廣告收入。\n" +
                 "    拿到正式 ID 後，換掉 app/build.gradle.kts 最上面的 ADMOB_RELEASE_*。\n",

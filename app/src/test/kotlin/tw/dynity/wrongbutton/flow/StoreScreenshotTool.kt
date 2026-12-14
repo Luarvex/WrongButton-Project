@@ -29,6 +29,15 @@ class StoreScreenshotTool {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
 
+    /** 截圖前要點的東西。 */
+    private val prep = mapOf(
+        313 to listOf("mf_G2", "mf_A4"),
+        333 to listOf("cap_check", "cap_say_1"),
+        350 to listOf("kk_narrator"),
+        365 to listOf("rq_cand_2"),
+        437 to listOf("mz_ask_C2"),
+    )
+
     @Test
     fun capture() {
         assumeTrue(System.getenv("WB_STORE") == "1")
@@ -49,6 +58,10 @@ class StoreScreenshotTool {
                 if (Levels.requiresPro(id)) grantPro()
                 openLevel(id)
                 advance(2_500)
+                rule.waitForIdle()
+                // 第三季：先做一兩個動作，讓截圖停在比較有看頭的狀態（例如它剛說完一句謊話）。
+                prep[id]?.forEach { tag -> if (exists(tag)) { tap(tag); rule.waitForIdle() } }
+                advance(600)
                 shot("level_$id")
                 repeat(2) { rule.activityRule.scenario.onActivity { a -> a.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle() }
                 waitFor("menu_levels")

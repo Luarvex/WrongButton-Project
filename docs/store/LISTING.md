@@ -122,7 +122,7 @@ Wrong Button 正式推出！
 | `icon_512.png` | 應用程式圖示（和 App 桌面圖示同一張） | 512×512 PNG |
 | `icon_512_dark.png` | 深色背景的備用圖示 | 512×512 PNG |
 | `logo_horizontal.png`、`logo_square.png` | 橫式／方形 Logo（透明背景，給官網、社群用） | 1200×400、1024×1024 PNG |
-| `feature_graphic_1024x500.png` | 主圖片 | 1024×500 PNG |
-| `screenshot_01` ～ `screenshot_07` | 手機螢幕截圖（依序上傳；第 4 張換成第三季的踩地雷） | 1080×1920 PNG（9:16） |
+| `feature_graphic_1024x500.png` | 主圖片（Banner） | 1024×500 PNG |
+| `screenshot_01` ～ `screenshot_08` | 手機螢幕截圖（依序上傳，8 張；第 5–8 張是第三季） | 1080×1920 PNG（9:16） |
 
 重新產生圖片：見 `tools/store/build_store_graphics.js` 開頭的說明。

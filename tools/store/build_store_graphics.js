@@ -1,9 +1,8 @@
 // 產生 Google Play 商店圖片：7 張附標題的手機截圖（1080×1920）、1024×500 主圖片（圖示與 Logo 見 build_logo.js）。
 //
 // 1. 先截原始畫面（存到 app/build/store/）：
-//      WB_STORE=1 WB_STORE_LEVELS=2,199,228,313 ./gradlew testDebugUnitTest --rerun --tests '*StoreScreenshotTool*'
-//      WB_STORE=1 WB_STORE_LEVELS=6 ./gradlew testDebugUnitTest --rerun -Pwb.realMonetization=true --tests '*StoreScreenshotTool*'
-//    （第二行截第 16 關〈顧問〉說謊的臉；要先備份第一行的結果，因為會覆蓋同一個資料夾。）
+//      WB_STORE=1 WB_STORE_LEVELS=2,6,228,313,350,365,476 ./gradlew testDebugUnitTest --rerun --tests '*StoreScreenshotTool.capture'
+//    （第三季的關卡會先點一兩個東西，讓畫面停在它剛說完謊的樣子，見 StoreScreenshotTool 的 prep。）
 // 2. 在專案根目錄執行：node tools/store/build_store_graphics.js
 //    需要 Playwright（Chromium），以及 Roboto、Noto Sans CJK TC 字型。
 // 輸出到 docs/store/graphics/。
@@ -23,10 +22,11 @@ const shots = [
   ['title_new', '一顆會說謊的按鈕。', '任務永遠只有一句：按下按鈕。'],
   ['level_6', '它說謊時，眼睛會看旁邊。', '學會讀臉，你就不會再被騙。'],
   ['level_2', '按鈕不見了？', '下拉重新整理、返回鍵、溢位選單……都是解法。'],
-  ['level_313', '500 關，30 章。', '第三季：踩地雷、我不是機器人、誰在說謊……'],
   ['level_228', 'App 的語言，就是謎題。', '影片章節、設定、檔案、試算表都藏著它。'],
-  ['level_199', '換你出題給它玩。', '關卡編輯器、按鈕語、會說謊的新同事。'],
-  ['records', '它記得你做過的每一件事。', '紀錄只存在你的手機裡。'],
+  ['level_313', '500 關，30 章。', '第三季：踩地雷、我不是機器人、誰在說謊……'],
+  ['level_350', '誰在說謊？', '說真話的、說謊的、間諜，還有 The Button 自己。'],
+  ['level_365', '猜出它心裡的規則。', '第三季每一題都推得出來，不用猜。'],
+  ['level_476', '鏡子、迷宮、密碼規則。', '單指、不限時，想多久都可以。'],
 ];
 (async () => {
   const b = await chromium.launch();

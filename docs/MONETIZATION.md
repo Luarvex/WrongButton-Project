@@ -47,7 +47,7 @@ App 的行為：
    - **獎勵廣告**（提示用），獎勵：1 個「提示」
    - **插頁式廣告**（每 5 關一次的全版廣告）
 3. AdMob → 隱私權與訊息：為這個 App 建立並發布「歐洲法規」的同意訊息。
-4. 把三個 ID 填進 `app/build.gradle.kts` 最上面的 `ADMOB_RELEASE_*`：
+4. 把三個 ID 填進 `app/build.gradle.kts` 最上面的 `ADMOB_RELEASE_*`（廣告單元已經填好：HintUnlock＝獎勵廣告、StageComplete＝插頁式廣告；**應用程式 ID 還要填**，沒填的話打包正式版會直接停下來）：
    ```
    val ADMOB_RELEASE_APP_ID = "ca-app-pub-你的編號~應用程式"
    val ADMOB_RELEASE_REWARDED_ID = "ca-app-pub-你的編號/獎勵廣告單元"
