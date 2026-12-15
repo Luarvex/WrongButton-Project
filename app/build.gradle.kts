@@ -29,9 +29,9 @@ val uploadStore = signingValue("storeFile", "WB_UPLOAD_STORE_FILE")
  * Google Play 上有任何較新的版本，玩家都會被要求強制更新（見 core/update/ForcedUpdate.kt）。
  * 發新版時只改這三個數字。
  */
-val VERSION_MAJOR = 0
-val VERSION_MINOR = 12
-val VERSION_PATCH = 2
+val VERSION_MAJOR = 1
+val VERSION_MINOR = 0
+val VERSION_PATCH = 0
 
 val ADMOB_TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
 val ADMOB_TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
