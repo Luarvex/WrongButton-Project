@@ -1,12 +1,13 @@
-# Wrong Button（v0.5）
+# Wrong Button（v1.0.0）
 
 一個看起來像普通 Android App 的畫面裡，住著一顆有感情、會說謊、而且記得玩家做過什麼的按鈕。
-全部 300 關、20 章都可以玩。
+全部 500 關、30 章。
 
 - **第一季**（1–120 關，8 章）：信任問題、讀臉、手勢、它記得妳、填好再送出、改版、後台、相信我。
 - **第二季**（121–300 關，12 章，每章獨立）：外面、同類、暗黑模式、聽不懂、重播、換妳做、看不見、播放中、設定、檔案、試算表、迷路。
-- 前 100 關免費，其餘 200 關需要 Pro（目前是模擬購買）。
-設計與每一關的細節見 [`docs/DESIGN.md`](docs/DESIGN.md) 和 [`docs/levels/`](docs/levels/)。
+- **第三季**（301–500 關，10 章，每章 20 關）：踩地雷、我不是機器人、誰在說謊、猜規則、開關與線路、排順序、迷宮、密碼規則、鏡子、終章。題目由 `tools/s3/` 的產生器產生並驗證（答案唯一、不用猜）。
+- 前 75 關免費，其餘需要 Pro（Google Play 一次買斷）；免費版有 AdMob 廣告（見 [`docs/MONETIZATION.md`](docs/MONETIZATION.md)）。
+設計與每一關的細節見 [`docs/DESIGN.md`](docs/DESIGN.md) 和 [`docs/levels/`](docs/levels/)。打包上架見 [`docs/RELEASE.md`](docs/RELEASE.md)、[`docs/LAUNCH.md`](docs/LAUNCH.md)。
 
 ## 建置與測試
 
@@ -16,12 +17,12 @@
 
 - 需要 JDK 17 以上與 Android SDK（platform 37、build-tools 37.0.0）。在 `local.properties` 設定 `sdk.dir`。
 - 測試全部在 JVM 上執行（Compose UI 測試用 Robolectric），不需要模擬器。
-- `assembleDebug` 會順便執行 `verifyDebugPermissions`：合併後的 manifest 只能出現白名單裡的權限（`app/build.gradle.kts` 的 `allowedPermissions`），其他一律讓建置失敗。目前白名單只有 androidx.core 自己定義的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`，不向使用者請求任何權限。
+- `assembleDebug` 會順便執行 `verifyDebugPermissions`：合併後的 manifest 只能出現白名單裡的權限（`app/build.gradle.kts` 的 `allowedPermissions`），其他一律讓建置失敗。目前白名單是 BILLING、INTERNET、ACCESS_NETWORK_STATE、AD_ID、WAKE_LOCK、FOREGROUND_SERVICE（結帳與 AdMob 需要），都是不需要使用者同意的一般權限，不會跳出任何權限詢問。
 - CI：`.github/workflows/android.yml` 在每次 push 與 PR 時執行同一組指令。
 
 | 項目 | 版本 |
 |---|---|
-| Android Gradle Plugin | 9.5.1（內建 Kotlin 支援） |
+| Android Gradle Plugin | 9.4.0（內建 Kotlin 支援） |
 | Gradle | 9.9.1 |
 | Kotlin | 2.4.21 |
 | Compose BOM | 2026.09.00（material3 1.4.0） |
@@ -81,7 +82,7 @@ app/src/main/kotlin/tw/dynity/wrongbutton/
 - 前 `Levels.FREE_LEVELS`（100）關免費，之後需要 Pro。進度解鎖（`isUnlocked`）和 Pro（`requiresPro`）是分開的兩件事。
 - 每一階提示第一次看要先看一則模擬廣告，看過就記下來；Pro 不用看。沒有廣告可播時一律直接給提示，不會卡住玩家。
 - 關卡畫面裡絕對不放廣告；模擬廣告只在玩家自己按「看廣告顯示提示」後出現，並清楚標示「模擬廣告」。
-- 接上真的 Google Play Billing 與 AdMob 時，只要換掉 `Store` 與 `AdService` 的實作，並把它們需要的權限加進白名單。
+- 付費與廣告已經接上 Google Play Billing（`PlayBillingStore`）與 AdMob（`AdMobService`）；debug 版的廣告是模擬畫面，見 `docs/MONETIZATION.md`。
 
 ### 說謊特徵
 
