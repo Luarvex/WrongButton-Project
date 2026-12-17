@@ -38,7 +38,7 @@ val ADMOB_TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
 val ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"
 // AdMob 正式 ID（AdMob → 應用程式 → Wrong Button）。
 // 應用程式 ID 用「~」，廣告單元 ID 用「/」。應用程式 ID 一定要和廣告單元屬於同一個 App，不然不會有廣告。
-val ADMOB_RELEASE_APP_ID = "" // TODO: ca-app-pub-9185025018304795~（AdMob → 應用程式 → 應用程式設定 → 應用程式 ID）
+val ADMOB_RELEASE_APP_ID = "ca-app-pub-9185025018304795~4489351756" // AdMob → 應用程式 → Wrong Button → 應用程式設定
 val ADMOB_RELEASE_REWARDED_ID = "ca-app-pub-9185025018304795/4617344268" // HintUnlock：第 2、3 階提示的獎勵廣告
 val ADMOB_RELEASE_INTERSTITIAL_ID = "ca-app-pub-9185025018304795/3949848593" // StageComplete：每 5 關的全版廣告
 
