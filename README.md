@@ -77,11 +77,11 @@ app/src/main/kotlin/tw/dynity/wrongbutton/
 - `PlayerMemory.SCHEMA` 是存檔格式版本。改欄位名稱或型別時，要把它加一，並在 `MemoryMigrations` 加一步遷移（`SaveSafetyTest` 有範例）。只新增有預設值的欄位不需要遷移。
 - Pro 與看過廣告的提示另外存在 `monetization.json`，「讓 The Button 忘記我」不會清掉它們。
 
-### Pro 與廣告（模擬）
+### Pro 與廣告
 
-- 前 `Levels.FREE_LEVELS`（100）關免費，之後需要 Pro。進度解鎖（`isUnlocked`）和 Pro（`requiresPro`）是分開的兩件事。
-- 每一階提示第一次看要先看一則模擬廣告，看過就記下來；Pro 不用看。沒有廣告可播時一律直接給提示，不會卡住玩家。
-- 關卡畫面裡絕對不放廣告；模擬廣告只在玩家自己按「看廣告顯示提示」後出現，並清楚標示「模擬廣告」。
+- 前 `Levels.FREE_LEVELS`（75）關免費，之後需要 Pro。進度解鎖（`isUnlocked`）和 Pro（`requiresPro`）是分開的兩件事。
+- 第 1 階提示免費；第 2、3 階第一次看要先看一則獎勵廣告，看過就記下來；免費版每過 5 關，關卡之間有一則全版廣告。Pro 沒有任何廣告。沒有廣告可播時一律直接放行，不會卡住玩家。
+- 關卡進行中絕對不放廣告。
 - 付費與廣告已經接上 Google Play Billing（`PlayBillingStore`）與 AdMob（`AdMobService`）；debug 版的廣告是模擬畫面，見 `docs/MONETIZATION.md`。
 
 ### 說謊特徵
