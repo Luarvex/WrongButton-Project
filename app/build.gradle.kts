@@ -31,16 +31,16 @@ val uploadStore = signingValue("storeFile", "WB_UPLOAD_STORE_FILE")
  */
 val VERSION_MAJOR = 1
 val VERSION_MINOR = 0
-val VERSION_PATCH = 0
+val VERSION_PATCH = 1
 
 val ADMOB_TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
 val ADMOB_TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
 val ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"
 // AdMob 正式 ID（AdMob → 應用程式 → Wrong Button）。
 // 應用程式 ID 用「~」，廣告單元 ID 用「/」。應用程式 ID 一定要和廣告單元屬於同一個 App，不然不會有廣告。
-val ADMOB_RELEASE_APP_ID = "ca-app-pub-9185025018304795~4489351756" // AdMob → 應用程式 → Wrong Button → 應用程式設定
-val ADMOB_RELEASE_REWARDED_ID = "ca-app-pub-9185025018304795/4617344268" // HintUnlock：第 2、3 階提示的獎勵廣告
-val ADMOB_RELEASE_INTERSTITIAL_ID = "ca-app-pub-9185025018304795/3949848593" // StageComplete：每 5 關的全版廣告
+val ADMOB_RELEASE_APP_ID = "ca-app-pub-9185025018304795~2443077220" // AdMob → 應用程式 → Wrong Button → 應用程式設定
+val ADMOB_RELEASE_REWARDED_ID = "ca-app-pub-9185025018304795/3650704348" // HintUnlock：第 2、3 階提示的獎勵廣告
+val ADMOB_RELEASE_INTERSTITIAL_ID = "ca-app-pub-9185025018304795/6901196984" // StageComplete：每 5 關的全版廣告
 
 // 打包正式版前檢查 AdMob ID：
 // - 應用程式 ID 還沒填、或和廣告單元不是同一個發布商帳號：直接停下來（這樣打出來的 App 不會有廣告）。
